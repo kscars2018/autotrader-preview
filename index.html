@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Autotrader-style Preview</title>
+  <style>
+    :root{
+      --accent:#0070d2;
+      --muted:#6b7280;
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --price:#0b6b00;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:#0f172a}
+    .wrap{max-width:980px;margin:0 auto;padding:12px}
+    header{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06);display:flex;align-items:center;gap:12px;position:sticky;top:8px;z-index:5}
+    header h1{font-size:16px;margin:0}
+    .call{margin-left:auto}
+    .call a{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+    .list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .card{display:flex;gap:12px;background:var(--card);border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);align-items:flex-start}
+    .imgwrap{flex:0 0 40%;min-width:140px;max-width:260px;border-radius:8px;overflow:hidden;background:#e6eefb}
+    .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .content{flex:1;display:flex;flex-direction:column;gap:8px}
+    .row-top{display:flex;gap:12px;align-items:flex-start}
+    .title{font-weight:700;font-size:15px;margin:0;color:#0b1220}
+    .price{margin-left:auto;color:var(--price);font-weight:800;font-size:16px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+    .specs{display:flex;gap:10px;color:var(--muted);font-size:13px;padding-top:4px}
+    .specs .chip{background:#f1f5f9;padding:6px 8px;border-radius:6px}
+    .desc{color:#0b1220;font-size:14px;line-height:1.3;max-height:3.6em;overflow:hidden;text-overflow:ellipsis}
+    .seller{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .seller div{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px;margin-top:8px}
+    .btn{flex:1;padding:10px;border-radius:8px;text-decoration:none;text-align:center;font-weight:700;color:#fff}
+    .btn-primary{background:var(--accent)}
+    .btn-ghost{background:#111;color:#fff}
+    @media(max-width:720px){
+      .card{flex-direction:column}
+      .imgwrap{width:100%;flex:0 0 auto}
+      .price{margin-left:0}
+    }
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Car listings — preview (Autotrader-style)</h1>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Phone CTA: <strong>07462414444</strong></div>
+      </div>
+      <div class="call">
+        <a href="tel:+447462414444">Call to enquire</a>
+      </div>
+    </header>
+
+    <main class="list" id="list">
+      <!-- Cards injected by script -->
+    </main>
+
+    <footer>
+      This preview mimics Autotrader card layout. Images are placeholders; replace with real image URLs to show photos.
+    </footer>
+  </div>
+
+  <script>
+    // Replace this array with your full list of URLs (18). Current: the links you've posted.
+    const listings = [
+      "https://www.autotrader.co.uk/car-details/202608165152844?utm_source=share&utm_medium=android-app",
+      "https://www.autotrader.co.uk/car-details/202608305570830?utm_source=share&utm_medium=android-app",
+      "https://www.autotrader.co.uk/car-details/202608285535928?utm_source=share&utm_medium=android-app",
+      "https://www.autotrader.co.uk/car-details/202608305570827?utm_source=share&utm_medium=android-app",
+      "https://www.autotrader.co.uk/car-details/202608225349504?utm_source=share&utm_medium=android-app",
+      "https://www.autotrader.co.uk/car-details/202608225350810?utm_source=share&utm_medium=android-app"
+    ];
+
+    // If you later have data for each listing (title, price, mileage, year, location, imageUrl, description),
+    // replace the placeholder function getData(i,url) with real data.
+    function getData(i, url){
+      // placeholder mock data (to mimic Autotrader details). You can replace these.
+      return {
+        title: "Make Model " + (i+1) + " — e.g. Ford Fiesta Zetec",
+        price: "£" + (7999 + i*500),
+        mileage: (20000 + i*3500) + " miles",
+        year: 2016 + (i%5),
+        location: "Manchester",
+        imageUrl: "https://via.placeholder.com/800x480?text=Car+" + (i+1),
+        description: "Short description excerpt. Full description is available on the Autotrader listing. This preview uses placeholder text to mimic the real listing content.",
+        vin: ""
+      };
+    }
+
+    const listEl = document.getElementById('list');
+
+    listings.forEach((url, idx) => {
+      const d = getData(idx, url);
+
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'imgwrap';
+      const img = document.createElement('img');
+      img.src = d.imageUrl;
+      img.alt = d.title;
+      imgWrap.appendChild(img);
+      card.appendChild(imgWrap);
+
+      const content = document.createElement('div');
+      content.className = 'content';
+
+      const top = document.createElement('div');
+      top.className = 'row-top';
+
+      const title = document.createElement('div');
+      title.innerHTML = '<div class="title">' + d.title + '</div><div class="meta">' + d.year + ' • ' + d.mileage + '</div>';
+      top.appendChild(title);
+
+      const price = document.createElement('div');
+      price.className = 'price';
+      price.textContent = d.price;
+      top.appendChild(price);
+
+      content.appendChild(top);
+
+      const specs = document.createElement('div');
+      specs.className = 'specs';
+      const specItems = [
+        d.year + ' reg',
+        d.mileage,
+        d.location
+      ];
+      specItems.forEach(s => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.textContent = s;
+        specs.appendChild(chip);
+      });
+      content.appendChild(specs);
+
+      const desc = document.createElement('div');
+      desc.className = 'desc';
+      desc.textContent = d.description;
+      content.appendChild(desc);
+
+      const seller = document.createElement('div');
+      seller.className = 'seller';
+      const sellerInfo = document.createElement('div');
+      sellerInfo.textContent = 'Seller: Private seller • ' + d.location;
+      seller.appendChild(sellerInfo);
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const view = document.createElement('a');
+      view.className = 'btn btn-ghost';
+      view.href = url;
+      view.target = '_blank';
+      view.rel = 'noopener noreferrer';
+      view.textContent = 'View on Autotrader';
+      actions.appendChild(view);
+
+      const call = document.createElement('a');
+      call.className = 'btn btn-primary';
+      call.href = 'tel:+447462414444';
+      call.textContent = 'Call to enquire';
+      actions.appendChild(call);
+
+      seller.appendChild(actions);
+      content.appendChild(seller);
+
+      card.appendChild(content);
+      listEl.appendChild(card);
+    });
+
+    // If you want real images later: replace getData imageUrl with the actual image URL for each listing.
+  </script>
+</body>
+</html>
